@@ -32,5 +32,6 @@ Thumbs.db
 .idea/
 .env
 
-# Personal local study notes (not part of public repo)
+# Local study notes & agent instructions (not part of public repo)
 NOTATKI_EDUKACYJNE.txt
+AGENTS.md
