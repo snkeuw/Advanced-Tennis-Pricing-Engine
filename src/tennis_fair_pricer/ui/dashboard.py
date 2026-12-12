@@ -423,7 +423,7 @@ def _render_diagnostics_tab(summary: dict[str, Any]) -> None:
 def main() -> None:
     """Entrypoint for the Streamlit application."""
     st.set_page_config(page_title="Tennis Fair-Value Pricer", layout="wide")
-    st.title("Tennis Fair-Value Pricing Engine (ATP & WTA BO3 / BO5)")
+    st.title("Tennis Pricing Engine")
 
     cfg, model, ctx, summary = _load_resources()
     tab_pricer, tab_diag = st.tabs(
