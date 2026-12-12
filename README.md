@@ -3,8 +3,7 @@
 My precious, flagship project. It features a fully working pricing engine for tennis based on over 75k matches.
 
 ## Why I Made It
-
-<!-- Write your story here -->
+Ever since I got interested in Data Science I wondered how odds are calculated. Now that I possesed enough knowledge it was time to put it to use. Planning to use it for real market trades once the 2027 tennis season starts.
 
 ## How It Works
 
