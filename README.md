@@ -152,28 +152,3 @@ Ever since I got interested in Data Science I wondered how odds are calculated. 
 </details>
 
 
-<details>
-<summary><strong>Model evolution & out-of-sample benchmark</strong></summary>
-
-### Iterative Tuning (Expanding Walk-Forward `2022–2024`, Holdout Frozen)
-
-| Version | Key Changes | Features | Mean NLL ↓ | Key Takeaway |
-| :--- | :--- | :---: | :---: | :--- |
-| **`v0`** | Baseline structural LightGBM + BO3 MC + global `kappa` | `95` | `2.34896` | Strong jump over Poisson baseline (`2.55+`) |
-| **`v1`** | Added calendar-independent `last_n=8` match form window | `109` | `2.34811` | Big drop in ATP Aces Total & WTA DF error |
-| **`v2`** | 3-year recency decay, 365d decayed baselines, geometric `last_n` (`0.90`) | `109` | `2.34715` | Fixed era drift across recent seasons (`CRPS 1.64011`) |
-| **`v3`** | ATP `Hard → Hard_I / Hard_O` hierarchy + pruned 12 dead features | `98` | `2.34751` | Better calibration (`ECE 0.01770`) & indoor/outdoor split |
-| **`v4` (Final)** | Per-surface Empirical Bayes `kappa` & `spw_day_std` (`Hard`/`Clay`/`Grass`) | `98` | **`2.34709`** | Best overall; largest gains on Grass (`-0.0037` NLL) & WTA DF (`-0.0061`) |
-
-### Final Out-of-Sample Benchmark (Frozen Holdout `2025–2026`, `9,399` BO3 Matches)
-
-*Mean metrics across all 8 market slices (`ATP/WTA × Aces/Double Faults × Player/Match Total`):*
-
-| Model | NLL ↓ | CRPS ↓ | MAE ↓ | Main-Line Brier ↓ | Log-Loss ↓ | ECE ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`structural_lgbm` (`v4` Final)** | **`2.3833`** | **`1.6906`** | **`2.4226`** | **`0.2472`** | **`0.6876`** | `0.0129` |
-| `direct_lgbm_negbin` | `2.3839` | `1.6940` | `2.4253` | `0.2479` | `0.6890` | **`0.0116`** |
-| `structural_ridge` | `2.3957` | `1.7110` | `2.4402` | `0.2486` | `0.6910` | `0.0212` |
-| `historical_poisson` | `2.6140` | `1.8860` | `2.6223` | `0.2488` | `0.6908` | `0.0453` |
-
-</details>
