@@ -36,7 +36,7 @@ Ever since I got interested in Data Science I wondered how odds are calculated. 
 - https://www.youtube.com/watch?v=cUqoHQDinCM
 - https://www.youtube.com/watch?v=cHRdyed4-yc
 
-## Model Features & evolution
+
 
 <details>
 <summary><strong>All 98 features used in the model (click to expand)</strong></summary>
